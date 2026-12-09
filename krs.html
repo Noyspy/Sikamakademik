@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kartu Rencana Studi (KRS) - SIAM</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="krs">
+  <div class="app-layout">
+    <aside id="sidebar" class="sidebar"></aside>
+
+    <div class="main-wrapper">
+      <header id="topbar" class="topbar"></header>
+
+      <main class="page-content">
+        <div id="krsAlert" class="alert hidden" role="alert"></div>
+
+        <!-- Ringkasan SKS Diambil -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Ringkasan KRS Semester Aktif</h2>
+              <p class="card-subtitle">Tambahkan atau hapus mata kuliah sesuai rencana studi Anda (maks. 24 SKS).</p>
+            </div>
+            <button type="button" id="resetKrsBtn" class="btn btn-secondary btn-sm">Reset Default</button>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:10px;">
+            <div>Total Mata Kuliah: <strong id="krsTotalMk">0 Mata Kuliah</strong></div>
+            <div>Total SKS Diambil: <strong id="krsTotalSks" style="color:var(--primary-navy);">0 / 24 SKS</strong></div>
+          </div>
+          <div class="progress-track">
+            <div id="krsProgressBar" class="progress-fill" style="width:0%;"></div>
+          </div>
+        </section>
+
+        <!-- Daftar Mata Kuliah yang Diambil -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Mata Kuliah Terpilih (KRS Anda)</h3>
+              <p class="card-subtitle">Perubahan otomatis tersimpan di LocalStorage dan memperbarui Jadwal &amp; Dashboard.</p>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Kode</th>
+                  <th>Mata Kuliah &amp; Dosen</th>
+                  <th class="text-center">SKS</th>
+                  <th>Jadwal</th>
+                  <th class="text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="krsSelectedBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Daftar Mata Kuliah Tersedia -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Daftar Mata Kuliah Tersedia</h3>
+              <p class="card-subtitle">Klik tombol Tambah untuk memasukkan mata kuliah ke KRS Anda.</p>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Mata Kuliah &amp; Dosen</th>
+                  <th class="text-center">SKS</th>
+                  <th>Jadwal &amp; Ruang</th>
+                  <th class="text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="krsAvailableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        SIAM &bull; Simulasi Sistem Informasi Akademik Mahasiswa (Data Dummy Lokal)
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

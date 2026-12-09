@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kartu Hasil Studi (KHS) - SIAM</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="khs">
+  <div class="app-layout">
+    <aside id="sidebar" class="sidebar"></aside>
+
+    <div class="main-wrapper">
+      <header id="topbar" class="topbar"></header>
+
+      <main class="page-content">
+        <section class="stats-grid" style="grid-template-columns: repeat(3, 1fr);">
+          <article class="stat-card">
+            <div>
+              <p class="stat-label">Indeks Prestasi (IPS / IPK)</p>
+              <div id="khsIps" class="stat-value">0.00</div>
+            </div>
+            <div class="stat-icon stat-icon-navy" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div>
+              <p class="stat-label">Total SKS</p>
+              <div id="khsTotalSks" class="stat-value">0 SKS</div>
+            </div>
+            <div class="stat-icon stat-icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div>
+              <p class="stat-label">Total Nilai Mutu</p>
+              <div id="khsTotalMutu" class="stat-value">0.0</div>
+            </div>
+            <div class="stat-icon stat-icon-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+          </article>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Kartu Hasil Studi (KHS)</h2>
+              <p class="card-subtitle">Pilih semester untuk melihat hasil studi dan perhitungan indeks prestasi.</p>
+            </div>
+            <select id="khsSemesterSelect" class="form-select" style="width:auto; min-width:200px;" aria-label="Pilih semester KHS">
+              <option value="all">Semua Semester (1 - 4)</option>
+              <option value="4" selected>Semester 4</option>
+              <option value="3">Semester 3</option>
+              <option value="2">Semester 2</option>
+              <option value="1">Semester 1</option>
+            </select>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Semester</th>
+                  <th>Kode</th>
+                  <th>Mata Kuliah</th>
+                  <th class="text-center">SKS</th>
+                  <th class="text-center">Nilai Angka</th>
+                  <th class="text-center">Nilai Huruf</th>
+                  <th class="text-center">Mutu (SKS &times; Bobot)</th>
+                </tr>
+              </thead>
+              <tbody id="khsTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        SIAM &bull; Simulasi Sistem Informasi Akademik Mahasiswa (Data Dummy Lokal)
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

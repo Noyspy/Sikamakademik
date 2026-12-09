@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pembayaran - SIAM</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="pembayaran">
+  <div class="app-layout">
+    <aside id="sidebar" class="sidebar"></aside>
+
+    <div class="main-wrapper">
+      <header id="topbar" class="topbar"></header>
+
+      <main class="page-content">
+        <div id="pembayaranAlert" class="alert hidden" role="alert"></div>
+
+        <section class="stats-grid" style="grid-template-columns: repeat(3, 1fr);">
+          <article class="stat-card">
+            <div>
+              <p class="stat-label">Total Tagihan</p>
+              <div id="payTotalTagihan" class="stat-value" style="font-size:1.4rem;">Rp 0</div>
+            </div>
+            <div class="stat-icon stat-icon-navy" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div>
+              <p class="stat-label">Sudah Dibayar</p>
+              <div id="payTotalLunas" class="stat-value" style="font-size:1.4rem; color:var(--success-text);">Rp 0</div>
+            </div>
+            <div class="stat-icon stat-icon-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div>
+              <p class="stat-label">Sisa Belum Lunas</p>
+              <div id="payTotalBelum" class="stat-value" style="font-size:1.4rem; color:var(--warning-text);">Rp 0</div>
+            </div>
+            <div class="stat-icon stat-icon-gold" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+          </article>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Daftar Tagihan &amp; Status Pembayaran</h2>
+              <p class="card-subtitle">Klik "Bayar Simulasi" untuk menguji pembaruan status pembayaran di LocalStorage.</p>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>No. Tagihan</th>
+                  <th>Keterangan Pembayaran</th>
+                  <th>Jatuh Tempo</th>
+                  <th>Nominal</th>
+                  <th class="text-center">Status</th>
+                  <th class="text-center">Keterangan / Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="pembayaranTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        SIAM &bull; Simulasi Sistem Informasi Akademik Mahasiswa (Data Dummy Lokal)
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

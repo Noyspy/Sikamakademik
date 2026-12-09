@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil Mahasiswa - SIAM</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="profil">
+  <div class="app-layout">
+    <aside id="sidebar" class="sidebar"></aside>
+
+    <div class="main-wrapper">
+      <header id="topbar" class="topbar"></header>
+
+      <main class="page-content">
+        <div id="profilAlert" class="alert hidden" role="alert"></div>
+
+        <div class="profile-layout">
+          <!-- Kartu Ringkasan Profil -->
+          <section class="card profile-summary-card">
+            <div id="profileCardAvatar" class="avatar-circle avatar-xl"></div>
+            <h3 id="profileCardName">-</h3>
+            <p id="profileCardNpm" class="profile-summary-npm">-</p>
+
+            <div class="profile-info-list">
+              <div class="profile-info-row">
+                <span>Program Studi</span>
+                <strong id="profileCardProdi">-</strong>
+              </div>
+              <div class="profile-info-row">
+                <span>Fakultas</span>
+                <strong id="profileCardFakultas">-</strong>
+              </div>
+              <div class="profile-info-row">
+                <span>Semester</span>
+                <strong id="profileCardSemester">-</strong>
+              </div>
+              <div class="profile-info-row">
+                <span>Email</span>
+                <strong id="profileCardEmail">-</strong>
+              </div>
+            </div>
+          </section>
+
+          <!-- Form Edit Profil Mahasiswa -->
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Edit Profil Mahasiswa</h2>
+                <p class="card-subtitle">Perubahan data akan disimpan di LocalStorage browser Anda.</p>
+              </div>
+            </div>
+
+            <form id="profilForm" class="app-form" novalidate>
+              <div class="form-group">
+                <label for="profilFotoInput" class="form-label">Foto Profil (Opsional, maks. 1 MB)</label>
+                <div class="photo-upload-controls">
+                  <input type="file" id="profilFotoInput" accept="image/*" class="form-input" style="max-width:290px; padding:8px;" />
+                  <button type="button" id="hapusFotoBtn" class="btn btn-danger-outline btn-sm">Hapus Foto</button>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="profilNpm" class="form-label">NPM</label>
+                  <input type="text" id="profilNpm" class="form-input" disabled />
+                </div>
+
+                <div class="form-group">
+                  <label for="profilSemester" class="form-label">Semester Aktif</label>
+                  <select id="profilSemester" class="form-select">
+                    <option value="1">Semester 1</option>
+                    <option value="2">Semester 2</option>
+                    <option value="3">Semester 3</option>
+                    <option value="4">Semester 4</option>
+                    <option value="5">Semester 5</option>
+                    <option value="6">Semester 6</option>
+                    <option value="7">Semester 7</option>
+                    <option value="8">Semester 8</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="profilNama" class="form-label">Nama Lengkap</label>
+                <input type="text" id="profilNama" class="form-input" placeholder="Masukkan nama lengkap" />
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="profilProdi" class="form-label">Program Studi</label>
+                  <input type="text" id="profilProdi" class="form-input" placeholder="Contoh: Teknik Informatika" />
+                </div>
+
+                <div class="form-group">
+                  <label for="profilFakultas" class="form-label">Fakultas</label>
+                  <input type="text" id="profilFakultas" class="form-input" placeholder="Contoh: Teknik dan Ilmu Komputer" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="profilEmail" class="form-label">Alamat Email</label>
+                <input type="email" id="profilEmail" class="form-input" placeholder="nama@contoh-kampus.ac.id" />
+              </div>
+
+              <div>
+                <button type="submit" class="btn btn-primary">Simpan Perubahan Profil</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </main>
+
+      <footer class="app-footer">
+        SIAM &bull; Simulasi Sistem Informasi Akademik Mahasiswa (Data Dummy Lokal)
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

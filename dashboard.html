@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - SIAM</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="dashboard">
+  <div class="app-layout">
+    <aside id="sidebar" class="sidebar"></aside>
+
+    <div class="main-wrapper">
+      <header id="topbar" class="topbar"></header>
+
+      <main class="page-content">
+        <!-- Banner Informasi Mahasiswa -->
+        <section class="welcome-banner" aria-label="Ringkasan Mahasiswa">
+          <div class="welcome-banner-left">
+            <div id="welcomeAvatar" class="avatar-circle avatar-lg"></div>
+            <div>
+              <h2 id="welcomeName">Selamat Datang</h2>
+              <p id="welcomeMeta" class="welcome-meta"></p>
+            </div>
+          </div>
+          <div class="welcome-badges">
+            <div class="welcome-chip">
+              <span>Semester Aktif</span>
+              <strong id="chipSemester">-</strong>
+            </div>
+            <div class="welcome-chip">
+              <span>Tahun Akademik</span>
+              <strong id="chipTahun">-</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- Kartu Ringkasan Akademik -->
+        <section class="stats-grid" aria-label="Statistik Akademik">
+          <article class="stat-card">
+            <div>
+              <p class="stat-label">Indeks Prestasi Kumulatif</p>
+              <div id="statIpk" class="stat-value">0.00</div>
+              <p id="statIpkDesc" class="stat-desc">-</p>
+            </div>
+            <div class="stat-icon stat-icon-navy" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div>
+              <p class="stat-label">SKS Diambil (KRS)</p>
+              <div id="statSks" class="stat-value">0 SKS</div>
+              <p id="statSksDesc" class="stat-desc">-</p>
+            </div>
+            <div class="stat-icon stat-icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div>
+              <p class="stat-label">Jumlah Mata Kuliah</p>
+              <div id="statMatkul" class="stat-value">0 MK</div>
+              <p class="stat-desc">Terdaftar pada KRS aktif</p>
+            </div>
+            <div class="stat-icon stat-icon-gold" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div>
+              <p class="stat-label">Rata-rata Kehadiran</p>
+              <div id="statKehadiran" class="stat-value">0%</div>
+              <p class="stat-desc">Syarat minimal UAS 75%</p>
+            </div>
+            <div class="stat-icon stat-icon-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+          </article>
+        </section>
+
+        <!-- Jadwal Hari Ini & Pengumuman Terbaru -->
+        <section class="dashboard-grid">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Ringkasan Jadwal Kuliah Hari Ini</h3>
+                <p id="todayDayLabel" class="card-subtitle">-</p>
+              </div>
+              <a href="jadwal.html" class="btn-link">Lihat Semua &rarr;</a>
+            </div>
+            <div id="todayScheduleList" class="item-list"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Pengumuman Terbaru</h3>
+                <p class="card-subtitle">Informasi akademik kampus terkini</p>
+              </div>
+              <a href="pengumuman.html" class="btn-link">Semua Pengumuman &rarr;</a>
+            </div>
+            <div id="latestAnnouncementsList" class="item-list"></div>
+          </article>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        SIAM &bull; Simulasi Sistem Informasi Akademik Mahasiswa (Data Dummy Lokal)
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

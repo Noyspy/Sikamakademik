@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Absensi - SIAM</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="absensi">
+  <div class="app-layout">
+    <aside id="sidebar" class="sidebar"></aside>
+
+    <div class="main-wrapper">
+      <header id="topbar" class="topbar"></header>
+
+      <main class="page-content">
+        <section class="stats-grid" style="grid-template-columns: repeat(3, 1fr);">
+          <article class="stat-card">
+            <div>
+              <p class="stat-label">Rata-rata Kehadiran</p>
+              <div id="absensiAvg" class="stat-value">0%</div>
+            </div>
+            <div class="stat-icon stat-icon-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div>
+              <p class="stat-label">Memenuhi Syarat UAS (&ge; 75%)</p>
+              <div id="absensiEligibleCount" class="stat-value">0 / 0 MK</div>
+            </div>
+            <div class="stat-icon stat-icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div>
+              <p class="stat-label">Total Tanpa Keterangan (Alpha)</p>
+              <div id="absensiTotalAlpha" class="stat-value">0</div>
+            </div>
+            <div class="stat-icon stat-icon-gold" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+          </article>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Riwayat Kehadiran Mahasiswa</h2>
+              <p class="card-subtitle">Rekapitulasi pertemuan Semester 5 beserta persentase kehadiran.</p>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Mata Kuliah</th>
+                  <th class="text-center">Pertemuan</th>
+                  <th class="text-center">Hadir</th>
+                  <th class="text-center">Izin</th>
+                  <th class="text-center">Sakit</th>
+                  <th class="text-center">Alpha</th>
+                  <th>Persentase</th>
+                  <th class="text-center">Status UAS</th>
+                </tr>
+              </thead>
+              <tbody id="absensiTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        SIAM &bull; Simulasi Sistem Informasi Akademik Mahasiswa (Data Dummy Lokal)
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nilai Akademik - SIAM</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="nilai">
+  <div class="app-layout">
+    <aside id="sidebar" class="sidebar"></aside>
+
+    <div class="main-wrapper">
+      <header id="topbar" class="topbar"></header>
+
+      <main class="page-content">
+        <section class="stats-grid" style="grid-template-columns: repeat(3, 1fr);">
+          <article class="stat-card">
+            <div>
+              <p class="stat-label">IPK Kumulatif</p>
+              <div id="nilaiIpk" class="stat-value">0.00</div>
+            </div>
+            <div class="stat-icon stat-icon-navy" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div>
+              <p class="stat-label">Total SKS Lulus</p>
+              <div id="nilaiSksLulus" class="stat-value">0 SKS</div>
+            </div>
+            <div class="stat-icon stat-icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div>
+              <p class="stat-label">Mata Kuliah Dinilai</p>
+              <div id="nilaiJumlahMk" class="stat-value">0 MK</div>
+            </div>
+            <div class="stat-icon stat-icon-gold" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+          </article>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Daftar Nilai Akademik Mahasiswa</h2>
+              <p class="card-subtitle">Rincian nilai Tugas, UTS, UAS, Nilai Akhir, dan Nilai Huruf.</p>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <select id="nilaiSemesterFilter" class="form-select" aria-label="Filter semester nilai">
+                <option value="all">Semua Semester</option>
+                <option value="1">Semester 1</option>
+                <option value="2">Semester 2</option>
+                <option value="3">Semester 3</option>
+                <option value="4">Semester 4</option>
+              </select>
+              <input
+                type="text"
+                id="nilaiSearchInput"
+                class="form-input"
+                placeholder="Cari kode atau nama mata kuliah..."
+              />
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Sem.</th>
+                  <th>Kode</th>
+                  <th>Mata Kuliah</th>
+                  <th class="text-center">SKS</th>
+                  <th class="text-center">Tugas</th>
+                  <th class="text-center">UTS</th>
+                  <th class="text-center">UAS</th>
+                  <th class="text-center">Akhir</th>
+                  <th class="text-center">Grade</th>
+                </tr>
+              </thead>
+              <tbody id="nilaiTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        SIAM &bull; Simulasi Sistem Informasi Akademik Mahasiswa (Data Dummy Lokal)
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

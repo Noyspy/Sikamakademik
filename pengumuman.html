@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pengumuman - SIAM</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="pengumuman">
+  <div class="app-layout">
+    <aside id="sidebar" class="sidebar"></aside>
+
+    <div class="main-wrapper">
+      <header id="topbar" class="topbar"></header>
+
+      <main class="page-content">
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Pengumuman Akademik</h2>
+              <p class="card-subtitle">Berita dan informasi resmi seputar perkuliahan, ujian, serta administrasi.</p>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <select id="pengumumanCategoryFilter" class="form-select" aria-label="Filter kategori pengumuman">
+                <option value="Semua">Semua Kategori</option>
+                <option value="Akademik">Akademik</option>
+                <option value="Ujian">Ujian</option>
+                <option value="Keuangan">Keuangan</option>
+                <option value="Kemahasiswaan">Kemahasiswaan</option>
+              </select>
+              <input
+                type="text"
+                id="pengumumanSearchInput"
+                class="form-input"
+                placeholder="Cari pengumuman..."
+              />
+            </div>
+          </div>
+
+          <div id="pengumumanGrid" class="announcement-grid"></div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        SIAM &bull; Simulasi Sistem Informasi Akademik Mahasiswa (Data Dummy Lokal)
+      </footer>
+    </div>
+  </div>
+
+  <!-- Modal Detail Pengumuman -->
+  <div id="pengumumanModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width:540px;">
+      <p id="pengumumanModalMeta" style="font-size:0.82rem; color:var(--accent-blue); font-weight:600; margin-bottom:6px;"></p>
+      <h3 id="pengumumanModalTitle"></h3>
+      <p id="pengumumanModalBody"></p>
+      <div class="modal-actions">
+        <button type="button" id="closePengumumanModalBtn" class="btn btn-primary">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
